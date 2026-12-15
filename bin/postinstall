@@ -11,7 +11,8 @@ start_daemon() {
 write_config() {
 	local target="/etc/${APP_NAME}/conf.d/memcached"
 	echo "export MEMCACHED_SERVERS=tcp://127.0.0.1:11211" > "$target"
-	chown ${APP_USER}.${APP_GROUP} "$target"
+	# The app CLI loads this file, also as root: only root may write it.
+	chown root:${APP_GROUP} "$target"
 	chmod 0640 "$target"
 }
 
